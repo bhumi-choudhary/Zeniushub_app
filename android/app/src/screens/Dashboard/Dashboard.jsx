@@ -1,23 +1,28 @@
-import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Dimensions } from 'react-native';
 import React from 'react';
-import Header from '../common/Header'
+import Header from '../common/Header';
+import { BarChart, LineChart } from 'react-native-chart-kit';
+
+const screenWidth = Dimensions.get("window").width - 32;
+
 const Dashboard = () => {
     return (
         <View style={{ flex: 1, backgroundColor: "#fff" }}>
             <Header title="Dashboard" />
+
             <ScrollView style={styles.container}>
 
-                {/* Header */}
+                {/* Welcome Box */}
                 <View style={styles.header}>
-                    <Text style={styles.headerTitle}>Welcome Back </Text>
+                    <Text style={styles.headerTitle}>Welcome Back 👋</Text>
                     <Text style={styles.headerSubtitle}>Student Dashboard</Text>
                 </View>
 
-                {/* Stats Section */}
+                {/* Quick Stats */}
                 <View style={styles.statsRow}>
                     <View style={styles.card}>
                         <Text style={styles.cardNumber}>92%</Text>
-                        <Text style={styles.cardLabel}>Attendance </Text>
+                        <Text style={styles.cardLabel}>Attendance</Text>
                     </View>
                     <View style={styles.card}>
                         <Text style={styles.cardNumber}>6</Text>
@@ -36,6 +41,46 @@ const Dashboard = () => {
                     </View>
                 </View>
 
+                {/* Attendance Graph */}
+                <Text style={styles.sectionTitle}>Attendance Overview</Text>
+                <BarChart
+                    data={{
+                        labels: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+                        datasets: [{ data: [80, 95, 70, 85, 90] }]
+                    }}
+                    width={screenWidth}
+                    height={220}
+                    chartConfig={{
+                        backgroundColor: "#fff",
+                        backgroundGradientFrom: "#FFF",
+                        backgroundGradientTo: "#FFF",
+                        decimalPlaces: 0,
+                        color: () => "#FF7F00",
+                        labelColor: () => "#333",
+                    }}
+                    style={styles.graph}
+                />
+                {/*  */}
+                {/* Progress Graph */}
+                <Text style={styles.sectionTitle}>Learning Progress</Text>
+                <LineChart
+                    data={{
+                        labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+                        datasets: [{ data: [40, 60, 45, 70, 85] }]
+                    }}
+                    width={screenWidth}
+                    height={220}
+                    chartConfig={{
+                        backgroundColor: "#fff",
+                        backgroundGradientFrom: "#fff",
+                        backgroundGradientTo: "#fff",
+                        decimalPlaces: 0,
+                        color: () => "#FF7F00",
+                        labelColor: () => "#333",
+                    }}
+                    style={styles.graph}
+                />
+
                 {/* Today's Classes */}
                 <Text style={styles.sectionTitle}>Today's Classes</Text>
 
@@ -49,20 +94,19 @@ const Dashboard = () => {
                     <Text style={styles.classTime}>12:30 PM - 01:30 PM</Text>
                 </View>
 
-                {/* Announcements */}
-                <Text style={styles.sectionTitle}>Announcements</Text>
-
-                <View style={styles.noticeCard}>
-                    <Text style={styles.noticeText}>
-                        📝 Internal exams will start from next Monday.
-                    </Text>
+                {/* Upcoming Events */}
+                <Text style={styles.sectionTitle}>Upcoming Events</Text>
+                <View style={styles.eventCard}>
+                    <Text style={styles.eventTitle}>Annual Sports Day</Text>
+                    <Text style={styles.eventDate}>25 November</Text>
                 </View>
 
-                <View style={styles.noticeCard}>
-                    <Text style={styles.noticeText}>
-                        📢 Sports day registration is now open.
-                    </Text>
+                <View style={styles.eventCard}>
+                    <Text style={styles.eventTitle}>Science Exhibition</Text>
+                    <Text style={styles.eventDate}>01 December</Text>
                 </View>
+
+
 
             </ScrollView>
         </View>
@@ -122,7 +166,6 @@ const styles = StyleSheet.create({
         marginTop: 4,
     },
 
-    // Section Title
     sectionTitle: {
         fontSize: 20,
         fontWeight: '700',
@@ -130,7 +173,11 @@ const styles = StyleSheet.create({
         color: '#FF7F00',
     },
 
-    // Class Card
+    graph: {
+        borderRadius: 16,
+        marginBottom: 20,
+    },
+
     classCard: {
         backgroundColor: '#fff',
         borderLeftWidth: 6,
@@ -150,7 +197,23 @@ const styles = StyleSheet.create({
         marginTop: 4,
     },
 
-    // Notice Cards
+    eventCard: {
+        backgroundColor: "#FFF1DA",
+        padding: 16,
+        borderRadius: 12,
+        marginBottom: 12,
+    },
+    eventTitle: {
+        fontSize: 16,
+        fontWeight: "700",
+        color: "#333",
+    },
+    eventDate: {
+        fontSize: 14,
+        color: "#FF7F00",
+        marginTop: 4,
+    },
+
     noticeCard: {
         backgroundColor: '#FFF7EF',
         padding: 16,

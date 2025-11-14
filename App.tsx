@@ -7,6 +7,7 @@ import Welcome_icon from './android/app/src/screens/welcome/Welcome_icon';
 import Welcome_login from './android/app/src/screens/welcome/Welcome_login';
 import Login from './android/app/src/screens/Login/Login';
 import Dashboard from './android/app/src/screens/Dashboard/Dashboard';
+
 const App = () => {
   const Stack = createNativeStackNavigator();
   return (
