@@ -1,11 +1,14 @@
-import { StyleSheet, Text, View, ScrollView, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Dimensions, TouchableOpacity } from 'react-native';
 import React from 'react';
 import Header from '../common/Header';
 import { BarChart, LineChart } from 'react-native-chart-kit';
+import { useNavigation } from '@react-navigation/native';
+// import BottomTabs from '../common/BottomTabs';
 
 const screenWidth = Dimensions.get("window").width - 32;
 
 const Dashboard = () => {
+    const navigation = useNavigation()
     return (
         <View style={{ flex: 1, backgroundColor: "#fff" }}>
             <Header title="Dashboard" />
@@ -14,15 +17,15 @@ const Dashboard = () => {
 
                 {/* Welcome Box */}
                 <View style={styles.header}>
-                    <Text style={styles.headerTitle}>Welcome Back 👋</Text>
+                    <Text style={styles.headerTitle}>Welcome Back  </Text>
                     <Text style={styles.headerSubtitle}>Student Dashboard</Text>
                 </View>
 
                 {/* Quick Stats */}
                 <View style={styles.statsRow}>
-                    <View style={styles.card}>
+                    <View style={styles.card} >
                         <Text style={styles.cardNumber}>92%</Text>
-                        <Text style={styles.cardLabel}>Attendance</Text>
+                        <Text style={styles.cardLabel}>Attendance </Text>
                     </View>
                     <View style={styles.card}>
                         <Text style={styles.cardNumber}>6</Text>
@@ -105,8 +108,33 @@ const Dashboard = () => {
                     <Text style={styles.eventTitle}>Science Exhibition</Text>
                     <Text style={styles.eventDate}>01 December</Text>
                 </View>
+                <TouchableOpacity
+                    style={{
+                        backgroundColor: "#FF7F00",
+                        paddingVertical: 12,
+                        paddingHorizontal: 20,
+                        borderRadius: 8,
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginTop: 10,
+                        marginBottom: 30
+                    }}
+                    onPress={() => navigation.navigate('liveclass')}
+                >
+                    <Text
+                        style={{
+                            color: "#fff",
+                            fontSize: 16,
+                            fontWeight: "600",
+
+                        }}
+                    >
+                        Continue
+                    </Text>
+                </TouchableOpacity>
 
 
+                {/* <BottomTabs /> */}
 
             </ScrollView>
         </View>
@@ -120,6 +148,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         padding: 16,
         flex: 1,
+
     },
 
     // Header

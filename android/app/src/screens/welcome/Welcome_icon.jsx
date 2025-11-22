@@ -37,6 +37,7 @@ const Welcome_icon = () => {
             <StatusBar barStyle="light-content" backgroundColor="#FF7F00" />
 
             {/* Soft background shape */}
+
             <View
                 style={[
                     styles.backgroundCircle,
